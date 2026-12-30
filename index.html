@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de-AT" data-region="AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Rezeptgebühr &amp; Rezeptgebührenobergrenze (REGO) Österreich 2026 (§ 136 &amp; § 809 ASVG, RBRS 2026): 7,55 € eingefroren, 2 % Jahresnetto (Mindestgrenze 314,01 €), Unter-7,55-€-Heilmittel &amp; Befreiungs-Richtsätze 2026 — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rezeptgebühr &amp; Obergrenze REGO 2026 (Österreich · ASVG)">
+  <meta property="og:description" content="Exakter BigInt-Rechner für die österreichische Rezeptgebührenobergrenze 2026 (2 % Jahresnetto, 7,55 € eingefroren, Anrechnung günstiger Medikamente) &amp; Rezeptgebührenbefreiung.">
+  <title>Rezeptgebühr &amp; Obergrenze REGO 2026 (AT)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="AT">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Rezeptgebühr &amp; Obergrenze REGO</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">AT · 2026 § 136 ASVG</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Sprache wechseln" data-aria-label="ariaSwitchLang" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Rückgängig" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Wiederholen" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="App-Link teilen" data-aria-label="ariaShareApp">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe und Einstellungen" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Hinweis: Der gesetzliche Gültigkeitszeitraum 2026 (01.01.–31.12.2026) endet oder ist abgelaufen. Ab 2027 sinkt die REGO-Obergrenze auf 1,875 % (§ 809 Abs. 4 ASVG). Bitte aktuelle Werte 2027 bei ÖGK/RIS prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Gespeicherte Daten waren unlesbar oder aus einer neueren Version. Standardwerte aktiv.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Speicher zurücksetzen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Bereiche" data-aria-label="ariaSections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Ergebnis</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Eingaben</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">REGO-Obergrenze 2026 (2 % Jahresnetto)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Auf dem Weg zur REGO</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">600,00 €</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">2 % von 30.000,00 € Jahresnetto (ohne 13./14.)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCapLabel">REGO-Obergrenze</span>
+            <div class="bar-track"><span id="barCapFill" class="bar-fill is-winner"></span></div>
+            <strong id="barCapVal" class="bar-val num accent-text" dir="ltr">600,00 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCreditedLabel">Angerechnet</span>
+            <div class="bar-track"><span id="barCreditedFill" class="bar-fill is-info"></span></div>
+            <strong id="barCreditedVal" class="bar-val num" dir="ltr">175,50 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRemainLabel">Rest bis REGO</span>
+            <div class="bar-track"><span id="barRemainFill" class="bar-fill is-warn"></span></div>
+            <strong id="barRemainVal" class="bar-val num" dir="ltr">424,50 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barExcessLabel">Rechner. Überschuss</span>
+            <div class="bar-track"><span id="barExcessFill" class="bar-fill is-net"></span></div>
+            <strong id="barExcessVal" class="bar-val num" dir="ltr">0,00 €</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCreditedLabel">Angerechnete Ausgaben</span>
+            <strong id="creditedOut" class="num accent-text" dir="ltr">175,50 €</strong>
+            <small id="creditedSub" class="cell-sub num" dir="ltr">20 × 7,55 € + 24,50 €</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainLabel">Noch offen (Packungen)</span>
+            <strong id="remainOut" class="num accent-text" dir="ltr">424,50 €</strong>
+            <small id="remainSub" class="cell-sub num" dir="ltr">57 Standard-Rezepte bis Überschreitung</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRichtsatzLabel">Teil-2-Richtsatz 2026</span>
+            <strong id="richtsatzOut" class="num" dir="ltr">1.308,39 €</strong>
+            <small id="richtsatzSub" class="cell-sub num" dir="ltr">Haushalt: 2.500,00 €</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiEcardLabel">e-card Service-Entgelt</span>
+            <strong id="ecardOut" class="num" dir="ltr">Nicht befreit</strong>
+            <small id="ecardSub" class="cell-sub num" dir="ltr">REGO befreit nicht (§ 2 Abs. 1)</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Gesetzliche Berechnung (ASVG &amp; RBRS 2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktive Regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowAnnualNetLabel">REGO-Jahresnetto (12×, ohne SZ)</td>
+                <td id="rowAnnualNetOut" class="num" dir="ltr">30.000,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowRxStdLabel">Standard-Rezepte (je 7,55 €)</td>
+                <td id="rowRxStdOut" class="num" dir="ltr">151,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowRxSubLabel">Unter-7,55-€-Heilmittel + Gutschrift</td>
+                <td id="rowRxSubOut" class="num" dir="ltr">24,50 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowHouseholdLabel">Haushaltsnetto Teil 2 (100 % / 12,5 %)</td>
+                <td id="rowHouseholdOut" class="num" dir="ltr">2.500,00 €</td>
+              </tr>
+              <tr>
+                <td data-text="rowRichtsatzLabel">Maßgeblicher Richtsatz (ÖGK 2026)</td>
+                <td id="rowRichtsatzOut" class="num" dir="ltr">1.308,39 €</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Zusammenfassung</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exportieren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 drucken</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Teilen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Szenario anhängen</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Befreiung, Haushalt &amp; REGO-Konto 2026</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Voreinstellungen" data-aria-label="ariaPresets">
+          <button id="presetSingleBtn" type="button" class="chip-btn is-active" data-text="presetSingle">Single · 2 % REGO</button>
+          <button id="presetFloorBtn" type="button" class="chip-btn" data-text="presetFloor">Mindestgrenze 314,01 €</button>
+          <button id="presetElevatedBtn" type="button" class="chip-btn" data-text="presetElevated">Erhöhter Bedarf</button>
+          <button id="presetCoupleBtn" type="button" class="chip-btn" data-text="presetCouple">Paar · 2 Kinder</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="autoExemptLabel">Automatische Befreiung (§ 6 RBRS)?</span>
+            <select id="isAutomaticallyExemptIn">
+              <option value="0" data-text="noOption">Nein</option>
+              <option value="1" data-text="yesAutoExemptOption">Ja (Ausgleichszulage / Sozialhilfe / § 6)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="partnerLabel">Partner im gemeinsamen Haushalt?</span>
+            <select id="hasPartnerIn">
+              <option value="0" data-text="noOption">Nein</option>
+              <option value="1" data-text="yesPartnerOption">Ja (Ehe / EP / Lebensgef. Inland)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="elevatedLabel">Erhöhter Medikamentenbedarf?</span>
+            <select id="hasElevatedMedNeedIn">
+              <option value="0" data-text="noOption">Nein</option>
+              <option value="1" data-text="yesElevatedOption">Ja (115 % Richtsatz · chronisch)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="childrenLabel">Kinder § 252 (&lt; 481,23 € · +201,88 €)</span>
+            <input id="qualifyingChildrenIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="sectionRegoTitle">REGO-Obergrenze 2026 (2 % eigenes Jahresnetto)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="annualNetLabel">Eigenes Jahresnetto ohne 13./14. (€)</span>
+              <input id="annualNetIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="30000.00">
+            </label>
+            <label class="field">
+              <span data-text="stdRxCountLabel">Standard-Rezepte 2026 (je 7,55 €)</span>
+              <input id="standardRxCountIn" type="text" inputmode="numeric" autocomplete="off" value="20">
+            </label>
+            <label class="field">
+              <span data-text="subFeeRxLabel">Verordnete Heilmittel &lt; 7,55 € (€)</span>
+              <input id="subFeeRxTotalIn" type="text" inputmode="decimal" autocomplete="off" value="24.50">
+            </label>
+            <label class="field">
+              <span data-text="priorCreditLabel">Vorjahres-Gutschrift § 15 (€)</span>
+              <input id="priorYearCreditIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section" open>
+          <summary data-text="sectionPart2Title">Befreiung auf Antrag (Teil 2 · Haushalt monatlich)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="insuredMoLabel">Eigenes Monatsnetto § 292 (€)</span>
+              <input id="insuredMonthlyNetIn" type="text" inputmode="decimal" autocomplete="off" value="2500.00">
+            </label>
+            <label class="field">
+              <span data-text="partnerMoLabel">Partner-Monatsnetto 100 % (€)</span>
+              <input id="partnerMonthlyNetIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="otherHhMoLabel">Sonstige Haushaltsmitglieder (€ · 12,5 %)</span>
+              <input id="otherHouseholdMonthlyNetIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Richtwert für 2026 (§§ 136, 292, 293, 809 ASVG; RRZ 2008 14./15. Änd.; RBRS 2026 ab 07.11.2026; ÖGK 2026). Rezeptgebühr 2026 bei 7,55 € eingefroren; verordnete erstattungsfähige Heilmittel unter 7,55 € zählen seit 01.01.2026 zur 2-%-REGO (Mindestgrenze 314,01 €). Befreiung bei anzeigepflichtigen Krankheiten (§ 136 Abs. 4) gilt nur für die jeweiligen Medikamente. Teil-2-Richtsatzprüfung ersetzt keinen Bescheid.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Rückgängig</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hilfe, Amtliche Quellen (AT 2026) &amp; Datenschutz</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Schließen" data-aria-label="ariaCloseHelp">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Amtliche Rechtsgrundlagen 2026 (Österreich)</h3>
+        <p data-text="sourcesBody">ASVG §§ 136, 292, 293, 30a, 809 (BGBl. I Nr. 20/2025: Rezeptgebühr 2026 bei 7,55 € eingefroren, Anrechnung günstiger erstattungsfähiger Heilmittel &lt; 7,55 € seit 01.01.2026, REGO 2 % ohne Sonderzahlungen; BGBl. II Nr. 263/2025: Richtsätze 1.308,39 € / 2.064,12 € / +201,88 € je Kind mit Nettoeinkommen &lt; 481,23 €); RRZ 2008 14./15. Änderung (avsv Nr. 55/2025, 17/2026) &amp; RBRS 2026 (avsv Nr. 66/2026, ab 07.11.2026); ÖGK Leistungen &amp; Services 2026 (S. 22).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Rechenregeln &amp; Abgrenzung</h3>
+        <p data-text="assumptionsBody">Exakte BigInt-Cent-Arithmetik (kaufmännische Rundung der REGO nach § 10 Abs. 3 RBRS; 12,5-%-Anteil sonstiger Haushaltsmitglieder als Modellkonvention gerundet). Für den erhöhten Richtsatz mit Kindern wird der veröffentlichte ÖGK-2026-Zusatz (+201,88 €/Kind) verwendet (Wortlaut § 7 Abs. 1 Z 3 RBRS: 115 % = +232,16 €/Kind bei anderen Trägern beachten). Rechnerische Überschreitungsbeträge sind keine garantierte Gutschrift der Erstüberschreitung nach § 15. Ausgeklammert: REGO-Senkung 2027–2030, Spitalskostenbeitrag, Privatrezepte, § 136 Abs. 4 Infektionskrankheiten.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Eingaben lokal auf diesem Gerät speichern (Standard: aus)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Lokal speichern</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Gespeicherte Daten löschen</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">App aktualisieren</button>
+        <p data-text="browserUpdates">Die App prüft bei bestehender Verbindung auf Updates.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="at-rezeptgebuehr-offline.html" data-text="downloadOffline">Offline-HTML herunterladen</a>
+        <p data-text="downloadHelp">Einzelne, vollständig offline nutzbare HTML-Datei speichern.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=at-rezeptgebuehr" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Rezeptgebühr & Obergrenze REGO 2026 (AT)",
+  "short_name": "REGO 2026",
+  "description": "Austria 2026 Rezeptgebühr (€7.55 frozen), 2% REGO annual cap (§ 136 & § 809 ASVG, RBRS 2026, sub-€7.55 crediting, €314.01 min cap), and Part 2 social-protection exemption calculator — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

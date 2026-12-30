@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AT-REGO-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..2,000,000.00)",
+      "regional": true
+    },
+    "annualNetIncomeField": {
+      "kind": "field",
+      "basis": "§ 809 Abs. 4 ASVG / RBRS § 10 Abs. 1a: Annual net income excl. 13th/14th 0.00..2,000,000.00 EUR",
+      "regional": true
+    },
+    "standardRxCountField": {
+      "kind": "field",
+      "basis": "§ 136 Abs. 3 & § 809 Abs. 3 ASVG: Standard 2026 packs (€7.55 each) integer 0..500",
+      "regional": true
+    },
+    "subFeeRxTotalField": {
+      "kind": "field",
+      "basis": "§ 136 Abs. 2 ASVG (eff. 2026-01-01): Sub-€7.55 prescribed reimbursable medicines 0.00..10,000.00 EUR",
+      "regional": true
+    },
+    "priorYearCreditField": {
+      "kind": "field",
+      "basis": "RBRS 2026 § 15: Prior-year Gutschrift carried forward 0.00..10,000.00 EUR",
+      "regional": true
+    },
+    "qualifyingChildrenField": {
+      "kind": "field",
+      "basis": "§ 293 Abs. 1 ASVG / ÖGK 2026: Qualifying children 0..15 (+€201.88/mo each)",
+      "regional": true
+    },
+    "insuredMonthlyNetField": {
+      "kind": "field",
+      "basis": "§ 292 ASVG / RBRS § 7 Abs. 3: Insured monthly net income 0.00..100,000.00 EUR",
+      "regional": true
+    },
+    "partnerMonthlyNetGuardField": {
+      "kind": "field",
+      "basis": "RBRS § 7 Abs. 4: Partner monthly income > 0 requires hasPartner = 1",
+      "regional": true
+    },
+    "otherHouseholdMonthlyNetField": {
+      "kind": "field",
+      "basis": "RBRS § 7 Abs. 4: Other household members monthly net weighted at 12.5%",
+      "regional": true
+    },
+    "isAutomaticallyExemptEnumField": {
+      "kind": "field",
+      "basis": "RBRS § 6: Automatic Part 2 social exemption flag (0 | 1)",
+      "regional": true
+    },
+    "regoFloorBoundary": {
+      "kind": "boundary",
+      "basis": "RBRS § 13 Abs. 4: Minimum annual net floor €15,700.68 (12 × €1,308.39)",
+      "regional": true
+    },
+    "regoStrictExceedBoundary": {
+      "kind": "boundary",
+      "basis": "RBRS § 10 Abs. 1: Strict exceeding (>) triggers automatic REGO exemption (€824.69 == cap does not trigger; €824.70 triggers)",
+      "regional": true
+    },
+    "regoHalfUpRoundingBoundary": {
+      "kind": "boundary",
+      "basis": "RBRS § 10 Abs. 3: Statutory kaufmännische Rundung half-up at €824.685 -> €824.69",
+      "regional": true
+    },
+    "singleRichtsatzBoundary": {
+      "kind": "boundary",
+      "basis": "ASVG § 293 / BGBl. II Nr. 263/2025: Single standard Richtsatz €1,308.39",
+      "regional": true
+    },
+    "elevatedCoupleOneChildBoundary": {
+      "kind": "boundary",
+      "basis": "ÖGK 2026 schedule: Elevated couple + 1 child = €2,373.74 + €201.88 = €2,575.62",
+      "regional": true
+    },
+    "packs41Vs42FloorBoundary": {
+      "kind": "boundary",
+      "basis": "ASVG § 809 Abs. 3 & RBRS § 13 Abs. 4: 41 × €7.55 = €309.55 < €314.01; 42 × €7.55 = €317.10 > €314.01",
+      "regional": true
+    }
+  }
+}

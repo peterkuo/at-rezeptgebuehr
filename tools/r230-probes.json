@@ -1,0 +1,487 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "30,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "200000000",
+    "extra": [
+      [
+        "30000.00",
+        3000000
+      ],
+      [
+        "15700.68",
+        1570068
+      ],
+      [
+        "41234.25",
+        4123425
+      ],
+      [
+        "-10.00",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "AT-REGO-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..2,000,000.00)"
+  },
+  "fields": {
+    "annualNetIncomeField": {
+      "field": "annualNetIncomeEur",
+      "outputId": "regoCapCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "30000.00",
+        60000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "2000000.01",
+          null
+        ],
+        [
+          "30,000.00",
+          null
+        ]
+      ],
+      "basis": "§ 809 Abs. 4 ASVG / RBRS § 10 Abs. 1a: Annual net income excl. 13th/14th 0.00..2,000,000.00 EUR"
+    },
+    "standardRxCountField": {
+      "field": "standardRxCount",
+      "outputId": "standardRxFeesCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "41",
+        30955
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "501",
+          null
+        ],
+        [
+          "10.5",
+          null
+        ]
+      ],
+      "basis": "§ 136 Abs. 3 & § 809 Abs. 3 ASVG: Standard 2026 packs (€7.55 each) integer 0..500"
+    },
+    "subFeeRxTotalField": {
+      "field": "subFeeRxTotalEur",
+      "outputId": "totalCreditedCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "12.80",
+        16380
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "10000.01",
+          null
+        ],
+        [
+          "1,000.00",
+          null
+        ]
+      ],
+      "basis": "§ 136 Abs. 2 ASVG (eff. 2026-01-01): Sub-€7.55 prescribed reimbursable medicines 0.00..10,000.00 EUR"
+    },
+    "priorYearCreditField": {
+      "field": "priorYearCreditEur",
+      "outputId": "totalCreditedCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "19.69",
+        19519
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "10000.01",
+          null
+        ]
+      ],
+      "basis": "RBRS 2026 § 15: Prior-year Gutschrift carried forward 0.00..10,000.00 EUR"
+    },
+    "qualifyingChildrenField": {
+      "field": "qualifyingChildren",
+      "outputId": "childRichtsatzAdditionCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "2",
+        40376
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "16",
+          null
+        ],
+        [
+          "1.5",
+          null
+        ]
+      ],
+      "basis": "§ 293 Abs. 1 ASVG / ÖGK 2026: Qualifying children 0..15 (+€201.88/mo each)"
+    },
+    "insuredMonthlyNetField": {
+      "field": "insuredMonthlyNetEur",
+      "outputId": "assessableMonthlyHouseholdNetCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1500.00",
+        150000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "§ 292 ASVG / RBRS § 7 Abs. 3: Insured monthly net income 0.00..100,000.00 EUR"
+    },
+    "partnerMonthlyNetGuardField": {
+      "field": "partnerMonthlyNetEur",
+      "outputId": "partnerWeightedCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        {
+          "hasPartner": "1",
+          "partnerMonthlyNetEur": "800.00"
+        },
+        80000
+      ],
+      "cases": [
+        [
+          {
+            "hasPartner": "0",
+            "partnerMonthlyNetEur": "100.00"
+          },
+          null
+        ],
+        [
+          {
+            "hasPartner": "1",
+            "partnerMonthlyNetEur": "-10.00"
+          },
+          null
+        ],
+        [
+          {
+            "hasPartner": "1",
+            "partnerMonthlyNetEur": "100000.01"
+          },
+          null
+        ]
+      ],
+      "basis": "RBRS § 7 Abs. 4: Partner monthly income > 0 requires hasPartner = 1"
+    },
+    "otherHouseholdMonthlyNetField": {
+      "field": "otherHouseholdMonthlyNetEur",
+      "outputId": "otherWeightedCents",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1200.00",
+        15000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "100000.01",
+          null
+        ]
+      ],
+      "basis": "RBRS § 7 Abs. 4: Other household members monthly net weighted at 12.5%"
+    },
+    "isAutomaticallyExemptEnumField": {
+      "field": "isAutomaticallyExempt",
+      "outputId": "serviceEntgeltExemptNow",
+      "evaluationDate": "2026-06-15",
+      "valid": [
+        "1",
+        true
+      ],
+      "cases": [
+        [
+          "2",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "",
+          null
+        ]
+      ],
+      "basis": "RBRS § 6: Automatic Part 2 social exemption flag (0 | 1)"
+    }
+  },
+  "boundaries": {
+    "regoFloorBoundary": {
+      "field": "annualNetIncomeEur",
+      "outputId": "regoFloorApplied",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "insuredMonthlyNetEur": "2000.00",
+          "annualNetIncomeEur": "15700.67",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        true
+      ],
+      "at": [
+        {
+          "insuredMonthlyNetEur": "2000.00",
+          "annualNetIncomeEur": "15700.68",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        false
+      ],
+      "after": [
+        {
+          "insuredMonthlyNetEur": "2000.00",
+          "annualNetIncomeEur": "15700.69",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        false
+      ],
+      "basis": "RBRS § 13 Abs. 4: Minimum annual net floor €15,700.68 (12 × €1,308.39)"
+    },
+    "regoStrictExceedBoundary": {
+      "field": "priorYearCreditEur",
+      "outputId": "regoExemptionTriggered",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "annualNetIncomeEur": "41234.25",
+          "standardRxCount": "100",
+          "subFeeRxTotalEur": "50.00",
+          "priorYearCreditEur": "19.68"
+        },
+        false
+      ],
+      "at": [
+        {
+          "annualNetIncomeEur": "41234.25",
+          "standardRxCount": "100",
+          "subFeeRxTotalEur": "50.00",
+          "priorYearCreditEur": "19.69"
+        },
+        false
+      ],
+      "after": [
+        {
+          "annualNetIncomeEur": "41234.25",
+          "standardRxCount": "100",
+          "subFeeRxTotalEur": "50.00",
+          "priorYearCreditEur": "19.70"
+        },
+        true
+      ],
+      "basis": "RBRS § 10 Abs. 1: Strict exceeding (>) triggers automatic REGO exemption (€824.69 == cap does not trigger; €824.70 triggers)"
+    },
+    "regoHalfUpRoundingBoundary": {
+      "field": "annualNetIncomeEur",
+      "outputId": "regoCapCents",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "annualNetIncomeEur": "41234.24",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        82468
+      ],
+      "at": [
+        {
+          "annualNetIncomeEur": "41234.25",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        82469
+      ],
+      "after": [
+        {
+          "annualNetIncomeEur": "41234.26",
+          "standardRxCount": "0",
+          "subFeeRxTotalEur": "0.00"
+        },
+        82469
+      ],
+      "basis": "RBRS § 10 Abs. 3: Statutory kaufmännische Rundung half-up at €824.685 -> €824.69"
+    },
+    "singleRichtsatzBoundary": {
+      "field": "insuredMonthlyNetEur",
+      "outputId": "qualifiesForApplicationExemption",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "hasPartner": "0",
+          "hasElevatedMedNeed": "0",
+          "qualifyingChildren": "0",
+          "insuredMonthlyNetEur": "1308.38"
+        },
+        true
+      ],
+      "at": [
+        {
+          "hasPartner": "0",
+          "hasElevatedMedNeed": "0",
+          "qualifyingChildren": "0",
+          "insuredMonthlyNetEur": "1308.39"
+        },
+        true
+      ],
+      "after": [
+        {
+          "hasPartner": "0",
+          "hasElevatedMedNeed": "0",
+          "qualifyingChildren": "0",
+          "insuredMonthlyNetEur": "1308.40"
+        },
+        false
+      ],
+      "basis": "ASVG § 293 / BGBl. II Nr. 263/2025: Single standard Richtsatz €1,308.39"
+    },
+    "elevatedCoupleOneChildBoundary": {
+      "field": "partnerMonthlyNetEur",
+      "outputId": "qualifiesForApplicationExemption",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "hasPartner": "1",
+          "hasElevatedMedNeed": "1",
+          "qualifyingChildren": "1",
+          "insuredMonthlyNetEur": "1600.00",
+          "partnerMonthlyNetEur": "975.61"
+        },
+        true
+      ],
+      "at": [
+        {
+          "hasPartner": "1",
+          "hasElevatedMedNeed": "1",
+          "qualifyingChildren": "1",
+          "insuredMonthlyNetEur": "1600.00",
+          "partnerMonthlyNetEur": "975.62"
+        },
+        true
+      ],
+      "after": [
+        {
+          "hasPartner": "1",
+          "hasElevatedMedNeed": "1",
+          "qualifyingChildren": "1",
+          "insuredMonthlyNetEur": "1600.00",
+          "partnerMonthlyNetEur": "975.63"
+        },
+        false
+      ],
+      "basis": "ÖGK 2026 schedule: Elevated couple + 1 child = €2,373.74 + €201.88 = €2,575.62"
+    },
+    "packs41Vs42FloorBoundary": {
+      "field": "standardRxCount",
+      "outputId": "regoExemptionTriggered",
+      "evaluationDate": "2026-06-15",
+      "before": [
+        {
+          "annualNetIncomeEur": "15700.68",
+          "standardRxCount": "40",
+          "subFeeRxTotalEur": "0.00",
+          "priorYearCreditEur": "0.00"
+        },
+        false
+      ],
+      "at": [
+        {
+          "annualNetIncomeEur": "15700.68",
+          "standardRxCount": "41",
+          "subFeeRxTotalEur": "0.00",
+          "priorYearCreditEur": "0.00"
+        },
+        false
+      ],
+      "after": [
+        {
+          "annualNetIncomeEur": "15700.68",
+          "standardRxCount": "42",
+          "subFeeRxTotalEur": "0.00",
+          "priorYearCreditEur": "0.00"
+        },
+        true
+      ],
+      "basis": "ASVG § 809 Abs. 3 & RBRS § 13 Abs. 4: 41 × €7.55 = €309.55 < €314.01; 42 × €7.55 = €317.10 > €314.01"
+    }
+  }
+}
