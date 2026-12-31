@@ -10,7 +10,7 @@
   <meta property="og:title" content="Rezeptgebühr &amp; Obergrenze REGO 2026 (Österreich · ASVG)">
   <meta property="og:description" content="Exakter BigInt-Rechner für die österreichische Rezeptgebührenobergrenze 2026 (2 % Jahresnetto, 7,55 € eingefroren, Anrechnung günstiger Medikamente) &amp; Rezeptgebührenbefreiung.">
   <title>Rezeptgebühr &amp; Obergrenze REGO 2026 (AT)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-NEUrKXImPmNrev+KWqO/u5ByYFAHEwrrBFkTDqkcp6c=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-V9QclLO2ACAA+B4QMD57JLomYg0riZgcZ67qOHEac+U=' 'sha256-NaffedkS9kX+OvLLPQmqOYe6pU6d6OWvmeU0enMfI4E=' 'sha256-a+o9v3+Sn/14VA46/VNQgSr6sGTxT8al+lIXmvfQKn8='; style-src 'sha256-s5iGyCRKtab2XSm9R6lb1Yca57tD6oIXs/gP34+APEM='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-vYCgqfET5IY+AOBxhu0hosF1b29Xvv5ahpjPPJ7Cu+M=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-V9QclLO2ACAA+B4QMD57JLomYg0riZgcZ67qOHEac+U=' 'sha256-NaffedkS9kX+OvLLPQmqOYe6pU6d6OWvmeU0enMfI4E=' 'sha256-jr0sNJV3TcinNUQKjszbNKZMJ9CCNhXCGLmpDNieGTs='; style-src 'sha256-s5iGyCRKtab2XSm9R6lb1Yca57tD6oIXs/gP34+APEM='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -896,6 +896,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -927,7 +928,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1039,7 +1040,8 @@ const messages = Object.freeze({
     ariaSections: 'Bereiche',
     ariaPresets: 'Voreinstellungen',
     ariaCloseHelp: 'Schließen',
-    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    shareApp: "Diese App teilen"
   }),
   en: Object.freeze({
     appTitle: 'Austria Prescription Fee & REGO Cap',
@@ -1146,7 +1148,8 @@ const messages = Object.freeze({
     ariaSections: 'Sections',
     ariaPresets: 'Presets',
     ariaCloseHelp: 'Close',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   })
 });
 
@@ -9472,6 +9475,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

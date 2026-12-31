@@ -107,7 +107,8 @@ const messages = Object.freeze({
     ariaSections: 'Bereiche',
     ariaPresets: 'Voreinstellungen',
     ariaCloseHelp: 'Schließen',
-    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    shareApp: "Diese App teilen"
   }),
   en: Object.freeze({
     appTitle: 'Austria Prescription Fee & REGO Cap',
@@ -214,7 +215,8 @@ const messages = Object.freeze({
     ariaSections: 'Sections',
     ariaPresets: 'Presets',
     ariaCloseHelp: 'Close',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   })
 });
 
